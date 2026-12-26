@@ -1,0 +1,1638 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --fg:#0f172a;
+  --muted:#64748b;
+  --surface:#f8fafc;
+  --surface2:#eef3ff;
+  --border:rgba(15,23,42,.11);
+  --ac:#2455E6;
+  --ac-fg:#ffffff;
+  --shadow:0 24px 60px rgba(15,23,42,.09);
+  --f:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+}
+body.dk{
+  --bg:#0d1117;
+  --fg:#f1f5f9;
+  --muted:#94a3b8;
+  --surface:#161b22;
+  --surface2:#1e2634;
+  --border:rgba(255,255,255,.13);
+  --shadow:0 28px 65px rgba(0,0,0,.55);
+}
+body.niche-r{--f:'Manrope',system-ui,sans-serif;--fh:'Bodoni Moda',Georgia,serif}
+body.niche-c{--f:'Plus Jakarta Sans',system-ui,sans-serif;--fh:'Bodoni Moda',Georgia,serif}
+body.niche-s{--f:'Plus Jakarta Sans',system-ui,sans-serif;--fh:'Plus Jakarta Sans',system-ui,sans-serif}
+body.niche-d.dk{--bg:#0a101f;--surface:#111b31;--surface2:#172442}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--f);
+  background:var(--bg);
+  color:var(--fg);
+  transition:background .65s cubic-bezier(.22,1,.36,1),color .35s ease;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+header{
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 4vw;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand b{font-size:1.05rem;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .niche-pill{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--ac) 13%,transparent);color:var(--ac);
+}
+body.dk .brand .niche-pill{color:color-mix(in srgb,var(--ac) 75%,#fff)}
+header .tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+button,select,input,textarea{
+  font:inherit;
+  padding:9px 14px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:inherit;
+  border-radius:99px;
+  cursor:pointer;
+  transition:.22s ease;
+}
+button:hover{border-color:var(--ac)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.p{background:var(--ac);border-color:var(--ac);color:var(--ac-fg);font-weight:600}
+.p:hover{filter:brightness(1.08)}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px}
+.icon-btn svg{width:16px;height:16px;flex-shrink:0}
+
+.wrap{max-width:1360px;margin:0 auto;padding:24px 4vw 16px}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px}
+
+.dir-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.dir-card{
+  display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;
+  background:var(--surface);border:1px solid var(--border);text-decoration:none;color:inherit;transition:.25s;
+}
+.dir-card:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:var(--shadow)}
+.warn-box{
+  margin-top:16px;padding:18px 20px;border-radius:18px;
+  background:color-mix(in srgb,#f59e0b 12%,var(--surface));
+  border:1px solid color-mix(in srgb,#f59e0b 45%,var(--border));
+  line-height:1.55;
+}
+
+/* ================= NICHE D: DENTISTRY ================= */
+.d-hero{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.28fr);gap:24px;align-items:stretch}
+.d-left{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.d-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag-ac{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;
+  font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);
+}
+body.dk .tag-ac{color:#86a8ff}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid var(--border)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#94a3b8}
+.status-pill.on .status-dot{background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.18)}
+.d-left h1{font-size:clamp(30px,3.8vw,50px);line-height:1.05;letter-spacing:-.03em;margin:4px 0 8px;font-weight:800}
+.d-lead{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.spec-row{display:flex;flex-wrap:wrap;gap:8px}
+.spec-row span{padding:6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);font-size:12.5px;font-weight:600}
+.d-inspector{padding:16px 18px;border-radius:18px;background:var(--bg);border:1px solid var(--border)}
+.d-inspector small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ac);margin-bottom:4px}
+body.dk .d-inspector small{color:#86a8ff}
+.d-inspector strong{display:block;font-size:16px;margin-bottom:4px}
+.d-inspector p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-a{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:10px 18px;border-radius:99px;border:1px solid var(--border);color:inherit;font-weight:600;font-size:14.5px}
+.btn-a.p{background:var(--ac);border-color:var(--ac);color:#fff}
+
+.d-stage{
+  position:relative;border-radius:24px;border:1px solid var(--border);
+  background:radial-gradient(circle at 50% 38%,#f5f8ff 0%,#e7eefd 55%,#dce6fb 100%);
+  min-height:540px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow);
+}
+body.dk .d-stage{background:radial-gradient(circle at 50% 38%,#162544 0%,#0d1629 65%,#09101f 100%)}
+.d-stage.xray{background:radial-gradient(circle at 50% 42%,#0b2136 0%,#05101c 65%,#030811 100%)!important;color:#e0f2fe}
+.d-top-bar,.d-bot-bar{
+  position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;
+  gap:8px;padding:12px 14px;flex-wrap:wrap;
+}
+.d-top-bar{border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent);background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(8px)}
+.d-stage.xray .d-top-bar,.d-stage.xray .d-bot-bar{background:rgba(5,16,28,.75);border-color:rgba(56,189,248,.22)}
+.d-pills{display:flex;gap:6px;flex-wrap:wrap}
+.d-pills button{padding:6px 12px;font-size:12.5px;font-weight:600}
+.d-stage.xray .d-pills button[aria-pressed=true]{background:#38bdf8;border-color:#38bdf8;color:#04111d}
+.d-canvas-box{position:relative;flex:1;min-height:380px}
+.d-canvas-box canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.d-canvas-box canvas:active{cursor:grabbing}
+.d-zoom{position:absolute;right:14px;bottom:14px;z-index:4;display:flex;flex-direction:column;gap:6px}
+.d-zoom button{width:36px;height:36px;padding:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);font-weight:700}
+.d-stage.xray .d-zoom button{background:rgba(5,16,28,.85);color:#bae6fd;border-color:rgba(56,189,248,.3)}
+.d-edu-note{
+  position:absolute;left:14px;bottom:14px;z-index:4;max-width:72%;
+  padding:6px 11px;border-radius:10px;font-size:11.5px;line-height:1.35;
+  background:color-mix(in srgb,var(--bg) 84%,transparent);border:1px solid var(--border);backdrop-filter:blur(6px);
+}
+.d-stage.xray .d-edu-note{background:rgba(5,16,28,.82);border-color:rgba(56,189,248,.28);color:#bae6fd}
+
+.d-lower{display:grid;grid-template-columns:1.2fr .95fr;gap:24px;margin-top:24px}
+.d-box{padding:24px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{margin:0;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em}
+.tl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tl-step{
+  text-align:left;border-radius:18px;padding:15px;background:var(--bg);
+  border:1px solid var(--border);display:flex;flex-direction:column;gap:6px;
+}
+.tl-step[aria-pressed=true]{background:var(--surface2);color:var(--fg);border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.tl-num{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ac)}
+body.dk .tl-num{color:#86a8ff}
+.tl-step strong{font-size:15px}
+.tl-step p{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.tl-dur{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:auto;padding-top:4px}
+
+.form-grid{display:grid;gap:10px}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field-lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 5px 4px}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;border-radius:14px;background:var(--bg);padding:11px 14px}
+.form-grid textarea{min-height:76px;resize:vertical}
+
+/* ================= NICHE R: RESTAURANT (PLATE) ================= */
+.r-hero{display:grid;grid-template-columns:minmax(290px,.95fr) minmax(320px,1.25fr);gap:28px;align-items:center;min-height:68vh}
+.r-copy{display:flex;flex-direction:column;gap:14px}
+.r-course{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ac)}
+.r-copy h1{font-family:var(--fh);font-size:clamp(40px,5.6vw,82px);line-height:.95;margin:0;letter-spacing:-.02em}
+.r-desc{margin:0;font-size:15.5px;line-height:1.6;color:var(--muted);max-width:48ch}
+.r-price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.r-price{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.r-note{font-size:12px;color:var(--muted)}
+.r-allergens{display:flex;flex-wrap:wrap;gap:6px}
+.r-allergens span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+.r-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.seg{display:inline-flex;padding:4px;border-radius:99px;border:1px solid var(--border);background:var(--surface);gap:4px}
+.seg button{border:0;padding:7px 14px;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+
+.r-stage-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.r-stage{
+  position:relative;width:100%;height:min(54vh,470px);min-height:320px;
+  display:grid;place-items:center;perspective:1200px;touch-action:pan-y;
+}
+.r-plate{
+  width:min(74vw,410px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f5f5f4 65%,#e7e5e4 100%);
+  box-shadow:0 35px 70px rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.08),inset 0 0 0 14px rgba(255,255,255,.9);
+  transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .7s cubic-bezier(.22,1,.36,1);
+  animation:plateIn .7s cubic-bezier(.2,.9,.3,1.1);
+}
+body.dk .r-plate{box-shadow:0 38px 80px rgba(0,0,0,.65),inset 0 0 0 14px rgba(255,255,255,.85)}
+.r-plate svg{width:88%;height:88%;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.14))}
+@keyframes plateIn{
+  from{opacity:0;transform:translateX(44px) rotate(16deg) scale(.9)}
+  to{opacity:1;transform:translateX(0) rotate(0deg) scale(1)}
+}
+.r-nav-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;padding:0;
+  display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+}
+.r-nav-arrow.prev{left:4px}.r-nav-arrow.next{right:4px}
+.r-thumbs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.r-thumb{
+  display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;
+  background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:600;
+}
+.r-thumb[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.r-thumb svg{width:34px;height:34px;border-radius:50%;background:#fff;flex-shrink:0}
+
+/* ================= NICHE C: PATISSERIE (CRÈME) ================= */
+.c-hero{display:grid;grid-template-columns:minmax(290px,1fr) minmax(300px,1.15fr);gap:24px;align-items:center;min-height:68vh}
+.c-copy{display:flex;flex-direction:column;gap:16px;position:relative;z-index:3}
+.c-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.c-copy h1{font-family:var(--fh);font-size:clamp(44px,6.8vw,92px);line-height:.92;margin:0;letter-spacing:-.025em}
+.c-desc{margin:0;font-size:16px;line-height:1.58;color:color-mix(in srgb,var(--fg) 76%,transparent);max-width:44ch}
+.c-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.c-price{font-size:30px;font-weight:800}
+.qty-box{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:99px;background:color-mix(in srgb,var(--bg) 65%,transparent);padding:3px}
+.qty-box button{width:34px;height:34px;padding:0;border:0;font-weight:700;font-size:16px}
+.qty-box span{min-width:28px;text-align:center;font-weight:700}
+
+.c-stage{
+  position:relative;height:min(58vh,490px);min-height:330px;display:grid;place-items:center;
+  touch-action:pan-y;overflow:visible;
+}
+.c-glow{
+  position:absolute;width:min(76vw,420px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--ac) 24%,transparent) 0%,transparent 70%);
+  filter:blur(12px);pointer-events:none;transition:background .65s ease;
+}
+.c-center{
+  position:relative;z-index:2;width:min(72vw,370px);aspect-ratio:1;display:grid;place-items:center;
+  animation:sweetIn .65s cubic-bezier(.22,1,.36,1);transition:transform .25s ease;
+}
+.c-center svg{width:100%;height:100%;filter:drop-shadow(0 26px 42px rgba(0,0,0,.22))}
+@keyframes sweetIn{from{opacity:0;transform:translateY(24px) scale(.88) rotate(-4deg)}to{opacity:1;transform:none}}
+.c-floater{
+  position:absolute;z-index:3;width:62px;height:62px;pointer-events:none;
+  animation:floatBob 4.6s ease-in-out infinite;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.15));
+}
+.c-floater.f1{top:6%;left:8%;animation-delay:0s}
+.c-floater.f2{top:10%;right:10%;width:54px;height:54px;animation-delay:-1.2s}
+.c-floater.f3{bottom:14%;left:6%;width:56px;height:56px;animation-delay:-2.4s}
+.c-floater.f4{bottom:10%;right:8%;width:64px;height:64px;animation-delay:-3.4s}
+@keyframes floatBob{
+  0%,100%{transform:translateY(0px) rotate(0deg)}
+  50%{transform:translateY(-14px) rotate(9deg)}
+}
+.c-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.c-pill{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:color-mix(in srgb,var(--bg) 55%,transparent);font-weight:600;font-size:13.5px}
+.c-pill .swatch{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.c-pill[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+/* ================= NICHE S: FASHION & WATCHES ================= */
+.s-layout{display:grid;grid-template-columns:1fr;gap:18px}
+.s-stage-wrap{
+  position:relative;height:min(54vh,430px);min-height:310px;display:grid;place-items:center;
+  perspective:1300px;overflow:hidden;border-radius:26px;border:1px solid var(--border);
+  background:radial-gradient(circle at 50% 45%,var(--surface2) 0%,var(--surface) 72%);
+  touch-action:pan-y;user-select:none;
+}
+.s-ring{position:relative;width:230px;height:290px;transform-style:preserve-3d}
+.s-card{
+  position:absolute;inset:0;border-radius:22px;padding:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  background:var(--bg);border:1px solid var(--border);
+  box-shadow:0 22px 45px rgba(0,0,0,.14);
+  transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .55s ease,border-color .3s ease;
+  backface-visibility:hidden;cursor:pointer;
+}
+.s-card.active{border-color:var(--ac);box-shadow:0 28px 60px rgba(0,0,0,.22),0 0 0 2px var(--ac)}
+.s-card svg{width:168px;height:178px;display:block}
+.s-card-meta{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.s-panel{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:22px;padding:24px;
+  background:var(--surface);border:1px solid var(--border);border-radius:24px;align-items:start;
+}
+.s-panel h1{font-size:clamp(28px,4vw,48px);line-height:1.02;margin:0 0 8px;letter-spacing:-.03em}
+.s-views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.s-views button{padding:7px 13px;font-size:13px;font-weight:600}
+.s-swatches{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.sw-btn{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--border);position:relative}
+.sw-btn[aria-pressed=true]{outline:2px solid var(--ac);outline-offset:3px;transform:scale(1.08)}
+.s-sizes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.s-sizes button{padding:7px 13px;font-size:13px;font-weight:700;min-width:44px}
+.fav-btn[aria-pressed=true]{background:#ef4444;border-color:#ef4444;color:#fff}
+
+/* ================= BUSINESS INFO & FOOTER ================= */
+.info-band{max-width:1360px;margin:20px auto 0;padding:22px 4vw 10px}
+.info-inner{
+  padding:22px 24px;border-radius:22px;background:var(--surface);border:1px solid var(--border);
+  display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;
+}
+.info-inner p{margin:6px 0;font-size:14.5px;line-height:1.5}
+.info-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.info-actions a{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  padding:9px 15px;border-radius:99px;border:1px solid var(--border);color:inherit;font-weight:600;font-size:13.5px;
+}
+.info-actions a:hover{border-color:var(--ac)}
+footer{
+  display:flex;gap:10px;justify-content:space-between;align-items:center;
+  padding:14px 4vw;flex-wrap:wrap;max-width:1360px;margin:10px auto 0;color:var(--muted);font-size:12.5px;
+}
+
+/* ================= DIALOG ================= */
+dialog{
+  border-radius:22px;border:1px solid var(--border);width:min(460px,94vw);
+  padding:22px;background:var(--bg);color:var(--fg);box-shadow:var(--shadow);
+}
+dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(4px)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dlg-head h3{margin:0;font-size:19px}
+.cart-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;
+}
+.cart-row-info{min-width:0;flex:1}
+.cart-row-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-row-info small{color:var(--muted)}
+.dlg-form{display:grid;gap:10px;margin-top:14px}
+.dlg-form input,.dlg-form select,.dlg-form textarea{width:100%;border-radius:14px;padding:10px 14px;background:var(--surface)}
+.toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;
+  padding:10px 18px;border-radius:99px;background:var(--fg);color:var(--bg);
+  font-size:13.5px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+
+@media(max-width:920px){
+  .d-hero,.d-lower,.r-hero,.c-hero,.s-panel,.info-inner{grid-template-columns:1fr}
+  .d-stage{min-height:430px;order:-1}
+  .r-stage-wrap,.c-stage{order:-1}
+  .info-actions{justify-content:flex-start}
+}
+@media(max-width:600px){
+  .tl-grid,.form-row-2{grid-template-columns:1fr}
+  .d-edu-note{max-width:78%;font-size:11px}
+  .s-card{padding:12px}
+  .s-ring{width:196px;height:256px}
+  .s-card svg{width:142px;height:152px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="d"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const I={
+  "STO Dent":["56 Qara Qarayev",10,20,1,"İmplant"],
+  "German Dental Clinic Baku":["148 Şəfaət Mehdiyev",9,18,0,"İmplant, vinir, sirkonium, ortodontiya"],
+  "SNN Medical":["20a Fuad İbrahimbəyov",10,19,1,"İmplant cərrahiyyəsi"],
+  "Bəyaz Diş Klinikası":["Həsənoğlu küç.",9,19,1,"İmplant, breket, diş təmizlənməsi"],
+  "Pro İmplant Estetik Stomatologiya":["45 Əliəşrəf Əlizadə",10,19,1,"İmplant, ağız cərrahiyyəsi"],
+  "İmplantium Dental":["Həsən bəy Zərdabi pr.",9,20,1,"Stomatologiya"],
+  "Dental Studio Baku":["M. Zeynalabdin küç. 6",9,18,1,"Stomatologiya, implantasiya"],
+  "Happy Smile Stomatoloji Klinika":["Mirəli Qaşqay küç. 39",9,18,1,"Stomatologiya, estetik müalicə"],
+  "Dental Club":["Bakıxanov küç. 758/759",10,18,1,"Estetik stomatologiya"],
+  "Dentera Nərimanov":["Hacı Məmmədov 22B",10,19,1,"İmplant, ortodontiya"],
+  "InterDent Baku":["Natiq Şahbazov 36",null,null,0,"Stomatoloji klinika"],
+  "Az Dent Baku":["Hüseyn Cavid pr. 54B",null,null,0,"Stomatologiya"],
+  "Azad Gülüş Dental Clinic":["Məhəmməd Naxçıvani küç. 22",null,null,0,"Stomatologiya"],
+  "Dentamed Estetik Klinika":["Koroğlu Rəhimov küç. 3A",null,null,0,"Estetik stomatologiya"],
+
+  "Namak Restaurant":["Nizami küç.",8,24,0,"Zirə düyüsü, Daal Tarka, Alu Paratha, Karak çay"],
+  "Caravan Baku":["79 Nizami küç.",10,27,0,"Fisincan plov, Lülə kabab, Caravan salatı"],
+  "Fisincan Cafe & Restaurant":["1 Mirzə İbrahimov",9,26,0,"Qutab, Dolma, çay dəsti"],
+  "Nərgiz Restoran":["9 Tərlan Əliyarbəyov",12,25,0,"Şəki pitisi, Quzu budu təndirdə, Dovğa"],
+  "Central Baku":["75 Nizami küç.",9,26,0,"Caesar pizza, Grilled salmon, Honey cake"],
+  "Dolma Restaurant":["8 M.Ə. Rəsulzadə",11,26,0,"Yarpaq xəngəli, Göbələk dolması"],
+  "Ləzzətli Restoran":["Fətəli Xan Xoyski 8A",7,20,1,"Milli mətbəx, səhər yeməyi"],
+  "Fıstık Restoranı":["Qarabağ küç. 48C",8,23,0,"Manqal, kabab, ailəvi restoran"],
+  "Mari Vanna Baku":["Zərifə Əliyeva küç. 93",10,24,0,"Ailəvi restoran"],
+  "Majeste Restaurant":["Asəf Zeynallı küç. 45",8,25,0,"Milli və Avropa mətbəxi"],
+  "Həmzə Ailəvi Restoran":["Bakı 1030",7.5,23.5,0,"Ailəvi restoran"],
+  "Ay Qonşu Kitchen":["İzmir küç. 5",null,null,0,"Milli və ev mətbəxi"],
+  "Asian Street Food Baku":["Əbdülkərim Əlizadə küç. 5",null,null,0,"Asiya küçə yeməkləri"],
+  "Art Club Restaurant":["Asəf Zeynallı küç. 11",null,null,0,"İçərişəhər restoranı"],
+
+  "Tatli Bakery":["Samir Cəfərov küç.",9,22,0,"Şirniyyat"],
+  "Dessert Shop":["Bakı",8,24,0,"Tort, qoğal"],
+  "Tortello Baku":["40 Tofiq Abbasov",10,22,0,"Desertlər"],
+  "Masazır Şirniyyat Evi":["Masazır, Bağçalı evlər",6,23,0,"Ad günü tortları, peçenye"],
+  "Vanilli Şirniyyat":["126 Elşən Süleymanov",0,24,0,"Sifarişlə tortlar, çatdırılma"],
+  "Baku Şirniyyat Evi":["Şəmsi Rəhimov küç.",9,20,0,"Şirniyyat, qəhvə"],
+  "Nadias Patisserie":["Şamil Əzizbəyov küç. 128",9,22,0,"Vitrin tortlar, ekler, desertlər"],
+  "Bakery Street Baku":["M.H. Naxçıvani 25A",8,23,0,"Tortlar və şirniyyat"],
+  "Ləzzət Şirniyyat Evi":["Həsən bəy Zərdabi küç. 31/53",8,22,0,"Kulinariya və şirniyyat"],
+  "Vanilla.az":["Bakı",11,20,1,"Bento tortlar, ön sifariş"],
+  "Mama'm Chocolate & Bakery":["İslam Abışov küç. 11",null,null,0,"Tortlar, cupcake, şirniyyat"],
+
+  "SCOOP Baku":["Yusif Məmmədəliyev küç.",10,20,0,"Streetwear"],
+  "Brand Baku":["Bakı",11,23,0,"Streetwear"],
+  "Brand Outlet":["80 Ağa Nemətulla",10,21,0,"Qadın geyimi"],
+  "Marko Baku":["31 Zahid Xəlilov",9.5,21,0,"Kişi geyimi, çatdırılma"],
+  "CODE994":["Zərifə Əliyeva küç.",10,21,0,"Yerli streetwear"],
+  "Freedom Concept Store":["111 Neftçilər pr.",10,18,1,"Yerli streetwear"],
+  "Barros Baku":["Məsud Davudoğlu küç. 10A",9,18,1,"Geyim mağazası"],
+  "Diplomat Baku":["Fətəli Xan Xoyski küç. 111A",null,null,0,"Kişi geyimləri"],
+  "Elit Geyim":["Fətəli Xan Xoyski küç. 101A",null,null,0,"Geyim mağazası"],
+  "ES Butik":["Cavadxan küç.",null,null,0,"Butik geyimlər"],
+  "Camella Butik":["Azadlıq pr. 175",null,null,0,"Qadın geyimləri"]
+};
+
+const T={
+  az:{
+    order:'Sifariş et',book:'Konsultasiyaya yazıl',cart:'Səbət',fav:'Seçilmişlər',
+    name:'Adınız',deliv:'Çatdırılma',pick:'Özüm götürəcəm',addr:'Çatdırılma ünvanı',
+    note:'Qeyd (istəyə bağlı)',wa:'WhatsApp ilə göndər',copy:'Sifarişi kopyala',
+    copied:'Kopyalandı',concept:'Konsept demo, rəsmi sayt deyil. Qiymətlər nümunədir.',
+    promo:'Belə sayt 20 ₼-dan',sample:'Nümunə qiymət',addCart:'Səbətə əlavə et',
+    added:'Səbətə əlavə olundu',empty:'Səbət boşdur',favEmpty:'Seçilmiş məhsul yoxdur',
+    total:'Cəmi (nümunə)',noPhone:'Demo kartda WhatsApp nömrəsi yoxdur — mətni kopyalayın.',
+    all:'Hamısı',niches:{d:'Stomatologiya',r:'Restoran',c:'Şirniyyat',s:'Moda & Streetwear'},
+    demoList:'Demo konseptlər',
+    corsHint:'clients.json faylı yüklənmədi. Faylı birbaşa file:// ilə deyil, lokal server (python -m http.server 8000) və ya GitHub Pages üzərindən açın.'
+  },
+  ru:{
+    order:'Заказать',book:'Записаться',cart:'Корзина',fav:'Избранное',
+    name:'Ваше имя',deliv:'Доставка',pick:'Самовывоз',addr:'Адрес доставки',
+    note:'Комментарий (необязательно)',wa:'Отправить в WhatsApp',copy:'Скопировать заказ',
+    copied:'Скопировано',concept:'Концепт-демо, не официальный сайт. Цены примерные.',
+    promo:'Такой сайт от 20 ₼',sample:'Примерная цена',addCart:'В корзину',
+    added:'Добавлено в корзину',empty:'Корзина пуста',favEmpty:'В избранном пока пусто',
+    total:'Итого (примерно)',noPhone:'В демо нет номера WhatsApp — скопируйте текст.',
+    all:'Все',niches:{d:'Стоматология',r:'Ресторан',c:'Кондитерская',s:'Одежда и часы'},
+    demoList:'Демо-концепты',
+    corsHint:'Файл clients.json не загружен. Откройте проект через локальный сервер (python -m http.server 8000) или GitHub Pages, а не двойным кликом (file://).'
+  },
+  en:{
+    order:'Order now',book:'Book consultation',cart:'Cart',fav:'Favorites',
+    name:'Your name',deliv:'Delivery',pick:'Pickup',addr:'Delivery address',
+    note:'Note (optional)',wa:'Send via WhatsApp',copy:'Copy order',
+    copied:'Copied',concept:'Concept demo, not the official site. Prices are samples.',
+    promo:'A site like this from 20 ₼',sample:'Sample price',addCart:'Add to cart',
+    added:'Added to cart',empty:'Your cart is empty',favEmpty:'No favorites saved yet',
+    total:'Total (sample)',noPhone:'No WhatsApp number in demo — copy order text.',
+    all:'All',niches:{d:'Dentistry',r:'Restaurant',c:'Patisserie',s:'Apparel & Watches'},
+    demoList:'Demo concepts',
+    corsHint:'clients.json could not be loaded. Open via a local server (python -m http.server 8000) or GitHub Pages instead of file://.'
+  }
+};
+
+const W={
+  az:['Açıqdır','Bağlıdır','Ünvan','İş saatları','Xəritə','Zəng et','Paylaş','Məlumat açıq mənbələrdən götürülüb, dəqiqləşdirin'],
+  ru:['Открыто','Закрыто','Адрес','Часы работы','Карта','Позвонить','Поделиться','Данные из открытых источников, уточняйте'],
+  en:['Open','Closed','Address','Hours','Map','Call','Share','Data from public sources, please confirm']
+};
+
+/* ---------- NICHE D DATA ---------- */
+const DENT={
+  modes:[
+    ['assembled','Yığılmış|В сборе|Assembled'],
+    ['exploded','Hissələr|Разбор|Exploded'],
+    ['cut','Kəsik|Разрез|Cross-section'],
+    ['xray','Rentgen|Рентген|X-Ray']
+  ],
+  parts:{
+    crown:['Körpü / Tac|Коронка|Ceramic Crown','Dişin görünən estetik hissəsi; sirkonium və ya keramika qatından hazırlanır.|Эстетическая видимая часть зуба из диоксида циркония или керамики.|Visible prosthetic crown shaped from layered zirconia or ceramic.'],
+    abutment:['Abatment|Абатмент|Abutment & Screw','İmplant gövdəsi ilə tacı birləşdirən və daxili vintlə bərkidilən dayaq element.|Соединительный элемент с внутренним фиксирующим винтом между имплантом и коронкой.|Precision connector with an internal retaining screw linking fixture and crown.'],
+    screw:['Titan implant|Титановый имплант|Titanium Fixture','Sümük toxumasına inteqrasiya olunan yivli biouyğun kök hissəsi.|Биосовместимый титановый корень с конической резьбой для фиксации в кости.|Biocompatible threaded titanium root engineered for primary bone stability.'],
+    bone:['Sümük toxuması|Костная ткань|Cortical & Trabecular Bone','Xarici sıx kortikal qat və daxili süngərvari struktur implantı əhatə edir.|Плотный наружный кортикальный слой и внутренняя губчатая кость вокруг резьбы.|Outer dense cortical shell and inner spongy trabecular bone supporting the implant.'],
+    gum:['Diş əti|Десна|Gingiva','İmplantın boyun hissəsini əhatə edən və qoruyan yumşaq toxuma manjeti.|Мягкая ткань десны, формирующая защитный контур вокруг шейки импланта.|Soft mucosal collar forming a natural protective seal around the emergence profile.']
+  },
+  timeline:[
+    ['1. Diaqnostika|1. Диагностика|1. Diagnostics','3D KT planlaşdırılması və rəqəmsal kliniki qiymətləndirmə.|3D КТ-планирование и цифровая оценка объёма кости.|3D CBCT planning and digital bone volume assessment.','~1 gün / 1 день / 1 day'],
+    ['2. İmplantasiya|2. Установка импланта|2. Implant Placement','Yerli anesteziya altında titan implantın sümüyə yerləşdirilməsi.|Установка титанового импланта в костное ложе под местной анестезией.|Minimally invasive placement of the titanium fixture under local anesthesia.','~30–60 dəq / мин / min'],
+    ['3. Osteointeqrasiya|3. Остеоинтеграция|3. Osseointegration','Sümük toxumasının implant yivi ilə təbii birləşmə mərhələsi.|Приживление: естественное сращение костной ткани с резьбой импланта.|Natural biological fusion between bone cells and the titanium threads.','Təxmini 2–4 ay / Примерно 2–4 мес / Est. 2–4 mo'],
+    ['4. Abatment və tac|4. Абатмент и коронка|4. Abutment & Crown','Fərdi abutment və daimi keramika tacın bərkidilməsi.|Фиксация индивидуального абатмента и постоянной керамической коронки.|Seating of the custom abutment and final ceramic crown.','~1–2 həftə / нед / wk']
+  ],
+  ui:{
+    az:{
+      lead:'3D implant modelini fırladın, yaxınlaşdırın, kəsik və rentgen rejimlərində anatomik qatları yoxlayın.',
+      edu:'Tədris məqsədli 3D vizualizasiya — tibbi tövsiyə deyil.',
+      tlTitle:'İmplantasiya mərhələləri (təxmini)',play:'İzlə',pause:'Dayandır',
+      bookTitle:'Konsultasiyaya yazıl',srv:'Xidmət',date:'Tarix',slot:'Saat aralığı',
+      slots:['10:00 – 12:00','12:00 – 15:00','15:00 – 18:00','18:00+'],
+      hint:'Dəqiq plan və qiymət həkim müayinəsindən sonra müəyyən edilir.'
+    },
+    ru:{
+      lead:'Вращайте 3D-модель импланта, приближайте, переключайте разбор, разрез и рентген-режим.',
+      edu:'Учебная 3D-визуализация — не является медицинской рекомендацией.',
+      tlTitle:'Таймлайн установки (ориентировочно)',play:'Анимация',pause:'Пауза',
+      bookTitle:'Запись на консультацию',srv:'Направление',date:'Дата',slot:'Удобное время',
+      slots:['10:00 – 12:00','12:00 – 15:00','15:00 – 18:00','18:00+'],
+      hint:'Точный план лечения и стоимость определяются после очной диагностики.'
+    },
+    en:{
+      lead:'Rotate, zoom, explode, slice, and inspect the X-ray anatomy of a dental implant in real time.',
+      edu:'Educational 3D visualization — not medical advice.',
+      tlTitle:'Installation timeline (estimated)',play:'Play steps',pause:'Pause',
+      bookTitle:'Book a consultation',srv:'Service',date:'Preferred date',slot:'Time window',
+      slots:['10:00 – 12:00','12:00 – 15:00','15:00 – 18:00','18:00+'],
+      hint:'Exact treatment plan and pricing are confirmed after clinical examination.'
+    }
+  }
+};
+
+/* ---------- NICHE R DATA ---------- */
+const REST=[
+  {name:'Şah Plov|Шах-плов|Saffron Plov',price:16,course:'Əsas yemək|Основное блюдо|Signature Main',
+   desc:'Zəfəranlı uzun düyü, qovrulmuş şabalıd, ərik qurusu və xırtıldayan qazmaq.|Рассыпчатый шафрановый рис с каштанами, курагой и хрустящим газмахом.|Fragrant saffron basmati rice layered with chestnuts, apricots, and crisp kazmag.',
+   alg:['Qlüten|Глютен|Gluten','Fındıq/badam|Орехи|Tree nuts']},
+  {name:'Lülə kabab|Люля-кебаб|Lula Kebab',price:14,course:'Manqal|Мангал|Charcoal Grill',
+   desc:'Lavaş üzərində ədviyyatlı quzu lüləsi, sumaxlı soğan və közlənmiş pomidor.|Сочный люля-кебаб из баранины на лаваше с сумахом и печёным томатом.|Hand-minced spiced lamb skewers served over lavash with sumac onions and charred tomato.',
+   alg:['Qlüten|Глютен|Gluten']},
+  {name:'Yarpaq dolması|Долма в виноградных листьях|Vine-leaf Dolma',price:12,course:'Klassika|Классика|Heritage Classic',
+   desc:'Təzə üzüm yarpağına bükülmüş quzu əti, nanə və sarımsaqlı qatıq sousu.|Нежные конвертики из виноградных листьев с мясом, мятой и соусом катык.|Tender grape leaves stuffed with herbed lamb and rice, paired with cool yogurt.',
+   alg:['Süd məhsulları|Молочное|Dairy']},
+  {name:'Bakı çoban salatı|Бакинский салат|Baku Garden Salad',price:9,course:'Təzə salat|Свежий салат|Fresh Salad',
+   desc:'Şirin Zirə pomidoru, xırtıldayan xiyar, qırmızı soğan, reyhan və ağ pendir.|Спелые бакинские томаты, хрустящий огурец, базилик, красный лук и брынза.|Sun-ripened Baku tomatoes, crisp cucumber, purple basil, red onion, and feta.',
+   alg:['Süd məhsulları|Молочное|Dairy']},
+  {name:'Bakı paxlavası|Бакинская пахлава|Baku Baklava',price:7,course:'Desert|Десерт|Sweet Finish',
+   desc:'Qat-qat xəmir, qoz içliyi, zəfəran şərbəti və püstə tozu.|Слоёное тесто с грецким орехом, шафрановым сиропом и фисташковой крошкой.|Delicate phyllo layers filled with toasted walnuts, saffron honey, and pistachio.',
+   alg:['Qlüten|Глютен|Gluten','Qoz-fındıq|Орехи|Tree nuts','Yumurta|Яйцо|Egg']}
+];
+
+/* ---------- NICHE C DATA ---------- */
+const SWEETS=[
+  {name:'Çiyələkli tart|Клубничный тарт|Strawberry Tart',price:9,bg:'#ffe4e8',bgDk:'#2a1219',ac:'#b91c48',
+   desc:'Qısa xəmir səbətində vanilli krem-patisyer və şirəli təzə çiyələklər.|Песочная основа с ванильным заварным кремом и свежей глазированной клубникой.|Crisp almond pâte sucrée filled with Madagascar vanilla custard and glazed berries.'},
+  {name:'Püstəli muss|Фисташковый мусс|Pistachio Mousse',price:10,bg:'#e6f2d8',bgDk:'#132316',ac:'#3f6e26',
+   desc:'Zərif püstəli muss, ağ şokolad qanaşı və xırtıldayan pralin qatı.|Воздушный фисташковый мусс, белый шоколад и хрустящее пралине.|Silky roasted pistachio mousse over crisp praline feuilletine and mirror glaze.'},
+  {name:'Şokoladlı tort|Шоколадный торт|Velvet Chocolate Torte',price:11,bg:'#efe0d5',bgDk:'#211612',ac:'#6b341b',
+   desc:'70% tünd kakao qanaşı, nəmli biskvit və zərif karamel notları.|Три слоя влажного бисквита, тёмный ганаш 70% и тонкие ноты карамели.|Triple-layer dark sponge enrobed in 70% dark chocolate ganache and cocoa nibs.'},
+  {name:'Limonlu ekler|Лимонный эклер|Lemon Meringue Éclair',price:6,bg:'#fff4be',bgDk:'#26200b',ac:'#a16207',
+   desc:'Sitruslu limon kremi və yüngül qızardılmış İtalyan merengası.|Заварное тесто с ярким лимонным курдом и обожжённой меренгой.|Choux pastry piped with bright Sicilian lemon curd and torched meringue peaks.'}
+];
+
+/* ---------- NICHE S DATA ---------- */
+const APPAREL=[
+  {name:'Heavyweight Tee|Футболка оверсайз|Heavyweight Tee',price:25,sizes:['S','M','L','XL'],colors:['#1e293b','#f8fafc','#2563eb']},
+  {name:'Boxy Hoodie|Худи оверсайз|Boxy Hoodie',price:55,sizes:['S','M','L','XL'],colors:['#18181b','#475569','#7c2d12']},
+  {name:'Cargo Trousers|Брюки карго|Cargo Trousers',price:45,sizes:['S','M','L','XL'],colors:['#334155','#3f4d36','#1c1917']},
+  {name:'Structured Cap|Кепка|Structured Cap',price:18,sizes:['One Size'],colors:['#0f172a','#1d4ed8','#b91c1c']},
+  {name:'Runner Sneakers|Кроссовки|Runner Sneakers',price:90,sizes:['40','41','42','43','44'],colors:['#f1f5f9','#111827','#ea580c']},
+  {name:'Urban Backpack|Рюкзак|Urban Backpack',price:40,sizes:['One Size'],colors:['#1e293b','#0f766e','#3f3f46']},
+  {name:'Ribbed Crew Socks|Носки|Ribbed Socks',price:7,sizes:['38–41','42–45'],colors:['#f8fafc','#0f172a','#2563eb']},
+  {name:'Chrono Watch|Часы|Chrono Watch',price:70,sizes:['40 mm','42 mm'],colors:['#334155','#b45309','#0f172a']}
+];
+const VIEW_LABELS=[
+  ['front','Ön|Спереди|Front'],
+  ['back','Arxa|Сзади|Back'],
+  ['model','Modeldə|На модели|On Model'],
+  ['detail','Detal|Детали|Details']
+];
+
+/* ---------- STATE ---------- */
+let all={},C=null,slug='',L='az',idx=0,cart=[],favs=new Set(),threeApi=null,fetchFailed=false;
+let dentMode='assembled',dentPart='crown',tlStep=0,tlActive=false,tlTimer=null;
+let portion=1,sweetQty=1,sView='front',sColorIdx=[0,0,0,0,0,0,0,0],sSize='',dirFilter='all';
+let dk=matchMedia('(prefers-color-scheme:dark)').matches;
+try{if(localStorage.dk!==undefined)dk=localStorage.dk==='1'}catch(e){}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const tx=s=>{const p=String(s||'').split('|');return p[['az','ru','en'].indexOf(L)]||p[0]||''};
+const toast=msg=>{const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2100)};
+
+/* ---------- SVG ICONS ---------- */
+const ICO={
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+  heart:(on)=>`<svg viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.3-8.6C.8 9 2.7 5 6.5 5c2.2 0 3.9 1.2 5.5 3 1.6-1.8 3.3-3 5.5-3 3.8 0 5.7 4 3.8 7.4C19 16.5 12 21 12 21Z"/></svg>`,
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>',
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>',
+  right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>'
+};
+
+/* ---------- PROCEDURAL TOP-DOWN PLATE SVGs (NICHE R) ---------- */
+function plateSVG(k){
+  const rim='<circle cx="120" cy="120" r="108" fill="none" stroke="#e5e7eb" stroke-width="2"/><circle cx="120" cy="120" r="88" fill="#fafaf9" stroke="#f0efed" stroke-width="2"/>';
+  if(k===0){
+    return `<svg viewBox="0 0 240 240">${rim}
+      <circle cx="120" cy="120" r="72" fill="#d97706"/>
+      <circle cx="120" cy="120" r="65" fill="#fbbf24"/>
+      <path d="M62 120c12-40 50-58 88-46 24 8 42 32 38 58-4 32-34 54-68 54-36 0-64-28-58-66Z" fill="#fde68a" opacity=".85"/>
+      <g fill="#f59e0b"><ellipse cx="95" cy="96" rx="9" ry="5" transform="rotate(24 95 96)"/><ellipse cx="145" cy="100" rx="10" ry="5" transform="rotate(-18 145 100)"/><ellipse cx="120" cy="144" rx="9" ry="5" transform="rotate(12 120 144)"/><ellipse cx="88" cy="132" rx="8" ry="4" transform="rotate(-35 88 132)"/></g>
+      <g fill="#7c2d12"><circle cx="112" cy="112" r="8"/><circle cx="136" cy="126" r="7.5"/><circle cx="104" cy="134" r="7"/><circle cx="130" cy="96" r="6.5"/></g>
+      <g fill="#991b1b"><circle cx="122" cy="120" r="3"/><circle cx="102" cy="108" r="2.8"/><circle cx="144" cy="114" r="3"/><circle cx="116" cy="140" r="2.8"/><circle cx="138" cy="142" r="2.5"/></g>
+      <path d="M114 76c6-12 20-12 22 0-8 4-14 4-22 0Z" fill="#15803d"/>
+    </svg>`;
+  }
+  if(k===1){
+    return `<svg viewBox="0 0 240 240">${rim}
+      <ellipse cx="120" cy="124" rx="74" ry="54" fill="#fef3c7" stroke="#f5deb3" stroke-width="2" transform="rotate(-12 120 124)"/>
+      <g transform="rotate(-18 120 120)">
+        <rect x="46" y="92" width="144" height="22" rx="11" fill="#7c2d12"/>
+        <path d="M58 94v18M78 94v18M98 94v18M118 94v18M138 94v18M158 94v18M174 94v18" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+        <rect x="52" y="124" width="144" height="22" rx="11" fill="#9a3412"/>
+        <path d="M64 126v18M84 126v18M104 126v18M124 126v18M144 126v18M164 126v18M180 126v18" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <circle cx="164" cy="160" r="16" fill="#dc2626"/><circle cx="160" cy="155" r="5" fill="#f87171" opacity=".7"/>
+      <circle cx="76" cy="78" r="16" fill="none" stroke="#9f1239" stroke-width="3"/><circle cx="82" cy="84" r="11" fill="none" stroke="#be123c" stroke-width="2.5"/>
+      <path d="M148 74c8-6 18 2 14 10-8 2-14-2-14-10ZM72 158c-6 8 4 16 12 12 0-8-4-12-12-12Z" fill="#16a34a"/>
+    </svg>`;
+  }
+  if(k===2){
+    const leaves=[[96,86,-20],[132,84,18],[156,112,62],[146,148,110],[108,158,158],[78,132,-130],[84,104,-70],[118,118,12]];
+    return `<svg viewBox="0 0 240 240">${rim}
+      ${leaves.map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-18" y="-11" width="36" height="22" rx="10" fill="#3f6212" stroke="#1a2e05" stroke-width="1.5"/><path d="M-12 0h24M-4-8v16M6-8v16" stroke="#65a30d" stroke-width="1.4" opacity=".6"/></g>`).join('')}
+      <circle cx="166" cy="158" r="24" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+      <circle cx="166" cy="158" r="19" fill="#fefce8"/>
+      <path d="M160 156c4-6 12-6 12 0-4 4-8 4-12 0Z" fill="#22c55e"/>
+    </svg>`;
+  }
+  if(k===3){
+    return `<svg viewBox="0 0 240 240">${rim}
+      <circle cx="100" cy="96" r="22" fill="#ef4444"/><circle cx="146" cy="108" r="20" fill="#dc2626"/><circle cx="108" cy="148" r="21" fill="#ef4444"/>
+      <circle cx="136" cy="84" r="15" fill="#4ade80" stroke="#16a34a" stroke-width="3"/><circle cx="80" cy="128" r="15" fill="#4ade80" stroke="#16a34a" stroke-width="3"/><circle cx="148" cy="144" r="15" fill="#4ade80" stroke="#16a34a" stroke-width="3"/>
+      <circle cx="118" cy="118" r="18" fill="none" stroke="#9333ea" stroke-width="3" opacity=".8"/><circle cx="128" cy="124" r="12" fill="none" stroke="#a855f7" stroke-width="2.5" opacity=".8"/>
+      <rect x="108" y="106" width="18" height="16" rx="3" fill="#fffbeb" stroke="#e5e7eb" transform="rotate(14 117 114)"/>
+      <rect x="128" y="124" width="16" height="14" rx="3" fill="#fffbeb" stroke="#e5e7eb" transform="rotate(-20 136 131)"/>
+      <path d="M88 92c12-10 22 0 14 10-8 4-16-2-14-10ZM148 118c10-8 18 2 10 10-6 4-12-2-10-10Z" fill="#581c87"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 240 240">${rim}
+    <g transform="translate(120 120)">
+      <polygon points="0,-58 46,0 0,58 -46,0" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+      <polygon points="0,-46 34,0 0,46 -34,0" fill="#f59e0b"/>
+      <polygon points="0,-58 46,0 0,0" fill="#fbbf24" opacity=".45"/>
+      <ellipse cx="0" cy="0" rx="13" ry="10" fill="#78350f"/>
+      <circle cx="-18" cy="-16" r="3" fill="#65a30d"/><circle cx="16" cy="16" r="3" fill="#65a30d"/><circle cx="14" cy="-18" r="2.5" fill="#84cc16"/>
+      <g transform="translate(-54 -22) scale(.55)"><polygon points="0,-46 34,0 0,46 -34,0" fill="#d97706" stroke="#92400e" stroke-width="2"/><ellipse cx="0" cy="0" rx="10" ry="8" fill="#78350f"/></g>
+      <g transform="translate(54 22) scale(.55)"><polygon points="0,-46 34,0 0,46 -34,0" fill="#d97706" stroke="#92400e" stroke-width="2"/><ellipse cx="0" cy="0" rx="10" ry="8" fill="#78350f"/></g>
+    </g>
+  </svg>`;
+}
+
+/* ---------- PROCEDURAL DESSERT + FLOATING INGREDIENTS SVGs (NICHE C) ---------- */
+function dessertSVG(k){
+  if(k===0){
+    return `<svg viewBox="0 0 260 260">
+      <ellipse cx="130" cy="204" rx="88" ry="16" fill="rgba(0,0,0,.12)"/>
+      <path d="M46 142h168l-14 48c-2 8-12 14-70 14s-68-6-70-14l-14-48Z" fill="#d97706" stroke="#b45309" stroke-width="2"/>
+      <path d="M52 142h156v12H52z" fill="#f59e0b"/>
+      <ellipse cx="130" cy="142" rx="78" ry="18" fill="#fef3c7"/>
+      <g fill="#e11d48" stroke="#9f1239" stroke-width="1.5">
+        <path d="M84 134c0-26 24-36 30-16 6 20-30 34-30 16Z"/><path d="M114 128c2-28 32-32 32-10 0 22-34 30-32 10Z"/>
+        <path d="M146 134c0-24 26-34 30-14 4 20-30 32-30 14Z"/><path d="M100 108c6-24 32-24 34-4 2 20-38 22-34 4Z"/>
+      </g>
+      <path d="M126 76c10-12 24-8 22 4-10 4-18 2-22-4ZM82 102c-10-8-20 0-14 10 8 2 14-2 14-10Z" fill="#16a34a"/>
+    </svg>`;
+  }
+  if(k===1){
+    return `<svg viewBox="0 0 260 260">
+      <ellipse cx="130" cy="204" rx="84" ry="16" fill="rgba(0,0,0,.12)"/>
+      <rect x="64" y="176" width="132" height="22" rx="8" fill="#78350f"/>
+      <path d="M62 178c0-66 30-108 68-108s68 42 68 108H62Z" fill="#84cc16"/>
+      <path d="M74 176c0-54 22-94 56-94 18 0 36 14 46 38-22-18-56-18-78 8-12 14-18 32-24 48Z" fill="#bef264" opacity=".65"/>
+      <circle cx="130" cy="68" r="14" fill="#fef08a"/>
+      <g fill="#365314"><circle cx="88" cy="170" r="3"/><circle cx="106" cy="174" r="3.5"/><circle cx="154" cy="172" r="3"/><circle cx="172" cy="168" r="3.5"/></g>
+    </svg>`;
+  }
+  if(k===2){
+    return `<svg viewBox="0 0 260 260">
+      <ellipse cx="130" cy="206" rx="88" ry="16" fill="rgba(0,0,0,.15)"/>
+      <rect x="58" y="88" width="144" height="106" rx="14" fill="#451a03"/>
+      <rect x="58" y="124" width="144" height="12" fill="#92400e"/><rect x="58" y="156" width="144" height="12" fill="#92400e"/>
+      <path d="M56 88c0-10 148-10 148 0v26c-12 10-20 0-26 14-6 14-18 14-24 0-6-12-18-4-24 10-6 14-18 14-24-2-6-14-18-8-26 4-8 10-24 2-24-12V88Z" fill="#270e02"/>
+      <ellipse cx="130" cy="86" rx="74" ry="14" fill="#3b1605"/>
+      <path d="M118 76l16-14 14 14-14 10z" fill="#fbbf24"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 260 260">
+    <ellipse cx="130" cy="196" rx="94" ry="16" fill="rgba(0,0,0,.12)"/>
+    <rect x="42" y="126" width="176" height="58" rx="29" fill="#d97706"/>
+    <rect x="46" y="132" width="168" height="24" rx="12" fill="#facc15"/>
+    <path d="M58 132c10-28 24-28 34 0 10-32 26-32 38 0 10-30 28-30 38 0 10-26 24-26 32 0H58Z" fill="#fffbeb" stroke="#fde047" stroke-width="2"/>
+    <path d="M68 114c6-8 12-8 18 0M108 110c6-8 14-8 20 0M150 112c6-8 14-8 20 0" stroke="#b45309" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </svg>`;
+}
+function floatersSVG(k){
+  const list=[
+    ['<svg viewBox="0 0 40 40"><path d="M20 34c-8-4-12-14-8-22 4-6 12-6 16 0 4 8 0 18-8 22Z" fill="#e11d48"/><path d="M14 10c4-4 8-4 12 0" stroke="#16a34a" stroke-width="3" fill="none"/></svg>',
+     '<svg viewBox="0 0 40 40"><path d="M10 26c6-16 20-16 20-4-6 8-14 10-20 4Z" fill="#16a34a"/></svg>'],
+    ['<svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="11" ry="15" fill="#d9f99d" stroke="#65a30d" stroke-width="2"/><ellipse cx="20" cy="20" rx="6" ry="10" fill="#65a30d"/></svg>',
+     '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#a3e635" opacity=".85"/></svg>'],
+    ['<svg viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" rx="4" fill="#3b1605" transform="rotate(18 20 20)"/></svg>',
+     '<svg viewBox="0 0 40 40"><path d="M10 24c4-12 18-14 22-4-6 6-14 8-22 4Z" fill="#92400e"/></svg>'],
+    ['<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#fde047" stroke="#eab308" stroke-width="2"/><path d="M20 7v26M7 20h26" stroke="#fef9c3" stroke-width="2"/></svg>',
+     '<svg viewBox="0 0 40 40"><path d="M8 22c6-10 18-10 24 0-6 4-18 4-24 0Z" fill="#facc15"/></svg>']
+  ][k];
+  return [0,1,2,3].map(n=>`<div class="c-floater f${n+1}">${list[n%2]}</div>`).join('');
+}
+
+/* ---------- PROCEDURAL APPAREL SVGs (NICHE S: 8 ITEMS x 4 VIEWS x DYNAMIC COLOR) ---------- */
+function apparelSVG(k,view,col){
+  const stroke='rgba(15,23,42,.22)';
+  const manHead=view==='model'?'<circle cx="100" cy="30" r="13" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><path d="M84 48h32" stroke="currentColor" stroke-width="2" opacity=".25"/>':'';
+  if(view==='detail'){
+    if(k===7)return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="76" fill="#0f172a" stroke="${col}" stroke-width="10"/><circle cx="100" cy="100" r="58" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><path d="M100 54v46l28 18" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#f59e0b"/></svg>`;
+    return `<svg viewBox="0 0 200 200"><rect x="24" y="24" width="152" height="152" rx="28" fill="${col}" stroke="${stroke}" stroke-width="2"/><path d="M36 52h128M36 74h128M36 96h128M36 118h128M36 140h128" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-dasharray="6 6"/><circle cx="132" cy="132" r="24" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="2"/><path d="M122 132h20m-10-10v20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+  }
+  if(k===0||k===1){
+    const hood=k===1?`<path d="M74 44c0-18 52-18 52 0l8 16H66l8-16Z" fill="${col}" stroke="${stroke}" stroke-width="2"/>`:'';
+    const pkt=k===1&&view!=='back'?`<path d="M74 128h52l6 28H68l6-28Z" fill="rgba(0,0,0,.15)" stroke="${stroke}"/>`:'';
+    const backArt=view==='back'?`<rect x="78" y="76" width="44" height="54" rx="6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><path d="M86 94h28M86 108h20" stroke="rgba(255,255,255,.55)" stroke-width="3"/>`:'';
+    return `<svg viewBox="0 0 200 200">${manHead}${hood}<path d="M62 48 28 74l18 26 16-12v78h76V88l16 12 18-26-34-26-18 10c-12 6-28 6-40 0L62 48Z" fill="${col}" stroke="${stroke}" stroke-width="2"/>${pkt}${backArt}</svg>`;
+  }
+  if(k===2){
+    const pockets=view==='back'?'<rect x="64" y="54" width="24" height="16" rx="3" fill="rgba(0,0,0,.18)"/><rect x="112" y="54" width="24" height="16" rx="3" fill="rgba(0,0,0,.18)"/>':'<rect x="44" y="96" width="16" height="26" rx="3" fill="rgba(0,0,0,.22)"/><rect x="140" y="96" width="16" height="26" rx="3" fill="rgba(0,0,0,.22)"/>';
+    return `<svg viewBox="0 0 200 200">${manHead}<path d="M58 34h84l10 136h-34l-18-76-18 76H48L58 34Z" fill="${col}" stroke="${stroke}" stroke-width="2"/>${pockets}</svg>`;
+  }
+  if(k===3){
+    return `<svg viewBox="0 0 200 200">${manHead}<path d="M46 114c0-38 24-62 54-62s54 24 54 62H46Z" fill="${col}" stroke="${stroke}" stroke-width="2"/><path d="M${view==='back'?'56':'104'} 114c22-4 54 4 68 18-24 6-52 4-76-6Z" fill="${col}" stroke="${stroke}" stroke-width="2"/>${view==='front'?'<circle cx="100" cy="84" r="9" fill="rgba(255,255,255,.35)"/>':''}</svg>`;
+  }
+  if(k===4){
+    return `<svg viewBox="0 0 200 200"><path d="M32 132c6-26 24-44 42-48l28 24 54 8c14 2 20 12 18 24H32v-8Z" fill="${col}" stroke="${stroke}" stroke-width="2"/><rect x="28" y="138" width="148" height="16" rx="7" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>${view==='back'?'<rect x="34" y="96" width="12" height="36" rx="4" fill="rgba(255,255,255,.35)"/>':'<path d="M84 96l16 14M96 90l16 14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'}</svg>`;
+  }
+  if(k===5){
+    return `<svg viewBox="0 0 200 200">${manHead}<rect x="52" y="44" width="96" height="122" rx="26" fill="${col}" stroke="${stroke}" stroke-width="2"/>${view==='back'?'<path d="M70 52v106M130 52v106" stroke="rgba(0,0,0,.35)" stroke-width="10" stroke-linecap="round"/>':'<rect x="66" y="98" width="68" height="48" rx="12" fill="rgba(0,0,0,.18)" stroke="rgba(255,255,255,.25)"/>'}</svg>`;
+  }
+  if(k===6){
+    return `<svg viewBox="0 0 200 200"><path d="M76 34h40v84l32 24c10 8 4 24-10 24H82c-8 0-12-6-12-14V40c0-4 2-6 6-6Z" fill="${col}" stroke="${stroke}" stroke-width="2"/><path d="M76 54h40M76 66h40" stroke="rgba(148,163,184,.6)" stroke-width="4"/></svg>`;
+  }
+  return `<svg viewBox="0 0 200 200"><rect x="80" y="20" width="40" height="160" rx="10" fill="${col}" stroke="${stroke}" stroke-width="2"/><circle cx="100" cy="100" r="42" fill="#0f172a" stroke="#cbd5e1" stroke-width="5"/><path d="M100 72v28l18 10" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+
+/* ---------- THREE.JS DENTAL IMPLANT SCENE ---------- */
+function ensureDentalScene(){
+  if(threeApi)return threeApi.el;
+  if(typeof THREE==='undefined'){
+    const m=document.createElement('div');
+    m.style.cssText='padding:24px;text-align:center;color:var(--muted)';
+    m.textContent='3D unavailable offline';
+    return m;
+  }
+  const R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  R.localClippingEnabled=true;
+
+  const S=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(34,1,.1,100);
+  cam.position.set(0,.4,13.2);
+
+  const root=new THREE.Group();
+  S.add(root);
+
+  const hemi=new THREE.HemisphereLight(0xffffff,0x334155,1.05);
+  const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(4,7,7);
+  const rim=new THREE.DirectionalLight(0x93c5fd,.45);rim.position.set(-6,2,-5);
+  S.add(hemi,key,rim);
+
+  const bc=document.createElement('canvas');bc.width=256;bc.height=256;
+  const bx=bc.getContext('2d');bx.fillStyle='#e5cfb0';bx.fillRect(0,0,256,256);
+  for(let j=0;j<420;j++){
+    bx.fillStyle=j%2?'rgba(166,124,82,.26)':'rgba(255,244,225,.32)';
+    bx.beginPath();bx.arc(Math.random()*256,Math.random()*256,2+Math.random()*7,0,Math.PI*2);bx.fill();
+  }
+  const boneTex=new THREE.CanvasTexture(bc);boneTex.wrapS=boneTex.wrapT=THREE.RepeatWrapping;
+
+  const cutPlane=new THREE.Plane(new THREE.Vector3(-1,0,0),0.02);
+  const allMats=[];
+  const mkMat=(opts)=>{
+    const m=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,...opts});
+    m._base={color:m.color.getHex(),opacity:m.opacity,transparent:m.transparent,metalness:m.metalness,roughness:m.roughness,emissive:m.emissive.getHex()};
+    allMats.push(m);
+    return m;
+  };
+  const lathe=(pts,mat,seg=48)=>new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat);
+  const tag=(obj,part)=>{obj.traverse(o=>{if(o.isMesh)o.userData.part=part});return obj};
+
+  const screwG=new THREE.Group();
+  const tiMat=mkMat({color:0x94a3b8,metalness:.85,roughness:.28});
+  const screwCore=lathe([[0,-2.65],[.30,-2.52],[.46,-1.6],[.56,-.2],[.64,.22],[0,.22]],tiMat);
+  class Helix extends THREE.Curve{
+    getPoint(t){
+      const a=t*Math.PI*20,r=.36+.23*t;
+      return new THREE.Vector3(Math.cos(a)*r,-2.48+2.42*t,Math.sin(a)*r);
+    }
+  }
+  const threads=new THREE.Mesh(new THREE.TubeGeometry(new Helix(),440,.065,8,false),tiMat);
+  screwG.add(screwCore,threads);
+  tag(screwG,'screw');
+
+  const abG=new THREE.Group();
+  const abMat=mkMat({color:0xcbd5e1,metalness:.9,roughness:.22});
+  const abBody=lathe([[0,.18],[.46,.26],[.54,.55],[.40,1.05],[.28,1.52],[0,1.56]],abMat);
+  const innerScrewMat=mkMat({color:0x64748b,metalness:.92,roughness:.2});
+  const innerScrew=new THREE.Mesh(new THREE.CylinderGeometry(.12,.10,1.35,24),innerScrewMat);
+  innerScrew.position.y=.52;
+  abG.add(abBody,innerScrew);
+  tag(abG,'abutment');
+
+  const crG=new THREE.Group();
+  const crMat=mkMat({color:0xfffaf2,metalness:.05,roughness:.24,transparent:true,opacity:.94});
+  const crGeo=new THREE.LatheGeometry([[.50,.56],[.90,.94],[1.02,1.55],[.92,2.15],[.62,2.35],[.26,2.16],[0,2.24]].map(p=>new THREE.Vector2(p[0],p[1])),48);
+  const pos=crGeo.attributes.position;
+  for(let k=0;k<pos.count;k++){
+    const y=pos.getY(k);
+    if(y>2.05){
+      const x=pos.getX(k),z=pos.getZ(k),ang=Math.atan2(z,x);
+      pos.setY(k,y+.12*Math.cos(ang*4));
+    }
+  }
+  crGeo.computeVertexNormals();
+  crG.add(new THREE.Mesh(crGeo,crMat));
+  tag(crG,'crown');
+
+  const boneG=new THREE.Group();
+  const cortMat=mkMat({color:0xead8bd,roughness:.55,transparent:true,opacity:.68});
+  const trabMat=mkMat({map:boneTex,color:0xd8bd96,roughness:.72,transparent:true,opacity:.78});
+  const cort=new THREE.Mesh(new THREE.CylinderGeometry(1.88,1.66,2.95,48,1,false,Math.PI*.28,Math.PI*1.44),cortMat);
+  cort.position.y=-1.45;
+  const trab=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.42,2.75,40,1,false,Math.PI*.28,Math.PI*1.44),trabMat);
+  trab.position.y=-1.42;
+  boneG.add(cort,trab);
+  tag(boneG,'bone');
+
+  const gumG=new THREE.Group();
+  const gumMat=mkMat({color:0xe88a9a,roughness:.42,transparent:true,opacity:.88});
+  const gumMesh=new THREE.Mesh(new THREE.TorusGeometry(1.36,.44,20,56,Math.PI*1.44),gumMat);
+  gumMesh.rotation.x=Math.PI/2;
+  gumMesh.rotation.z=Math.PI*.28;
+  gumMesh.position.y=.1;
+  gumG.add(gumMesh);
+  tag(gumG,'gum');
+
+  root.add(boneG,gumG,screwG,abG,crG);
+
+  let rotY=-.35,rotX=.18,drag=null,moved=false,pinchDist=null;
+  const el=R.domElement;
+  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+
+  el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=false});
+  addEventListener('pointerup',e=>{
+    if(drag&&!moved){
+      const rect=el.getBoundingClientRect();
+      ptr.x=((e.clientX-rect.left)/rect.width)*2-1;
+      ptr.y=-((e.clientY-rect.top)/rect.height)*2+1;
+      ray.setFromCamera(ptr,cam);
+      const hits=ray.intersectObjects(root.children,true).filter(h=>h.object.visible);
+      if(hits.length&&hits[0].object.userData.part){
+        dentPart=hits[0].object.userData.part;
+        updateDentalUI();
+      }
+    }
+    drag=null;
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(Math.abs(dx)>4||Math.abs(dy)>4)moved=true;
+    rotY+=dx*.01;
+    rotX=Math.max(-.65,Math.min(.75,rotX+dy*.008));
+    drag={x:e.clientX,y:e.clientY};
+  });
+  el.addEventListener('wheel',e=>{
+    e.preventDefault();
+    cam.position.z=Math.min(19,Math.max(7,cam.position.z+e.deltaY*.01));
+  },{passive:false});
+  el.addEventListener('touchstart',e=>{
+    if(e.touches.length===2){
+      pinchDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    }
+  },{passive:true});
+  el.addEventListener('touchmove',e=>{
+    if(e.touches.length===2&&pinchDist){
+      const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      cam.position.z=Math.min(19,Math.max(7,cam.position.z-(d-pinchDist)*.03));
+      pinchDist=d;
+    }
+  },{passive:true});
+
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  (function loop(){
+    requestAnimationFrame(loop);
+    const parent=el.parentNode;
+    if(!parent||!parent.clientWidth)return;
+    const w=parent.clientWidth,h=parent.clientHeight;
+    if(el._w!==w||el._h!==h){
+      el._w=w;el._h=h;
+      R.setSize(w,h,false);
+      cam.aspect=w/h;cam.updateProjectionMatrix();
+    }
+
+    const isExploded=dentMode==='exploded';
+    const isCut=dentMode==='cut';
+    const isXray=dentMode==='xray';
+
+    let tyCrown=0,tyAb=0,tyScrew=0;
+    let showCrown=true,showAb=true,showBone=true,showGum=true;
+
+    if(isExploded){tyCrown=2.3;tyAb=1.1;tyScrew=-.25;showBone=false;showGum=false;}
+    else if(tlActive){
+      if(tlStep===0){showCrown=false;showAb=false;tyScrew=3.1;}
+      else if(tlStep===1){showCrown=false;showAb=false;tyScrew=0;}
+      else if(tlStep===2){showCrown=false;showAb=false;tyScrew=0;}
+      else{tyCrown=0;tyAb=0;tyScrew=0;}
+    }
+
+    crG.visible=showCrown;abG.visible=showAb;boneG.visible=showBone;gumG.visible=showGum;
+    crG.position.y=lerp(crG.position.y,tyCrown,.08);
+    abG.position.y=lerp(abG.position.y,tyAb,.08);
+    screwG.position.y=lerp(screwG.position.y,tyScrew,.08);
+
+    allMats.forEach(m=>{
+      m.clippingPlanes=isCut?[cutPlane]:[];
+      if(isXray){
+        if(m===tiMat||m===abMat||m===innerScrewMat){
+          m.color.setHex(0xe0f2fe);m.emissive.setHex(0x38bdf8);m.emissiveIntensity=.45;m.opacity=.95;m.transparent=false;
+        }else{
+          m.color.setHex(0x0ea5e9);m.emissive.setHex(0x0284c7);m.emissiveIntensity=.15;m.opacity=.18;m.transparent=true;
+        }
+      }else{
+        m.color.setHex(m._base.color);m.opacity=m._base.opacity;m.transparent=m._base.transparent;
+        m.emissive.setHex(m._base.emissive);m.emissiveIntensity=0;
+      }
+      m.needsUpdate=true;
+    });
+
+    if(!isXray){
+      const pulse=.25+.25*Math.sin(Date.now()/360);
+      if(tlActive&&tlStep===2){tiMat.emissive.setHex(0x2455E6);tiMat.emissiveIntensity=pulse+.2;}
+      else{
+        const map={crown:crMat,abutment:abMat,screw:tiMat,bone:cortMat,gum:gumMat};
+        if(map[dentPart]){map[dentPart].emissive.setHex(0x2455E6);map[dentPart].emissiveIntensity=.22;}
+      }
+    }
+
+    root.rotation.y=lerp(root.rotation.y,rotY,.12);
+    root.rotation.x=lerp(root.rotation.x,rotX,.12);
+    R.render(S,cam);
+  })();
+
+  threeApi={
+    el,
+    zoom:(d)=>cam.position.z=Math.min(19,Math.max(7,cam.position.z+d)),
+    reset:()=>{rotY=-.35;rotX=.18;cam.position.z=13.2;}
+  };
+  return el;
+}
+
+/* ---------- FAST DENTISTRY UI UPDATER ---------- */
+function updateDentalUI(){
+  const stage=$('.d-stage');if(!stage)return;
+  stage.classList.toggle('xray',dentMode==='xray');
+  document.querySelectorAll('[data-dmode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dmode===dentMode));
+  document.querySelectorAll('[data-dpart]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dpart===dentPart));
+  document.querySelectorAll('[data-tl]').forEach(b=>b.setAttribute('aria-pressed',tlActive&&+b.dataset.tl===tlStep));
+  const insp=$('#d-insp');
+  if(insp&&DENT.parts[dentPart]){
+    const p=DENT.parts[dentPart];
+    insp.innerHTML=`<small>${tx(DENT.modes.find(m=>m[0]===dentMode)[1])}</small><strong>${tx(p[0])}</strong><p>${tx(p[1])}</p>`;
+  }
+  const pb=$('#tl-play');
+  if(pb)pb.textContent=tlTimer?DENT.ui[L].pause:DENT.ui[L].play;
+}
+
+function toggleTimeline(forceStop){
+  if(tlTimer||forceStop){clearInterval(tlTimer);tlTimer=null;updateDentalUI();return;}
+  tlActive=true;dentMode='assembled';
+  tlTimer=setInterval(()=>{tlStep=(tlStep+1)%4;updateDentalUI();},2300);
+  updateDentalUI();
+}
+
+/* ---------- SMOOTH IN-PLACE UPDATER FOR FASHION CAROUSEL ---------- */
+function updateFashionInPlace(){
+  const it=APPAREL[idx];
+  const curSize=it.sizes.includes(sSize)?sSize:it.sizes[0];
+  const isFav=favs.has(idx);
+  const t=T[L];
+
+  positionRing();
+  document.querySelectorAll('.s-card').forEach((c,k)=>{
+    const a=APPAREL[k];
+    const svg=c.querySelector('svg');
+    const col=a.colors[sColorIdx[k]]||a.colors[0];
+    if(svg)svg.outerHTML=apparelSVG(k,k===idx?sView:'front',col);
+  });
+
+  const title=$('#s-title');if(title)title.textContent=tx(it.name);
+  const price=$('#s-price');if(price)price.textContent=`~${it.price} ₼`;
+  const addBtn=$('[data-add]');if(addBtn)addBtn.textContent=`${t.addCart} — ${it.price} ₼`;
+
+  const swBox=$('.s-swatches');
+  if(swBox)swBox.innerHTML=it.colors.map((cHex,ci)=>`<button type="button" class="sw-btn" data-scol="${ci}" aria-pressed="${ci===sColorIdx[idx]}" style="background:${cHex}" aria-label="Color ${ci+1}"></button>`).join('');
+
+  const szBox=$('.s-sizes');
+  if(szBox)szBox.innerHTML=it.sizes.map(sz=>`<button type="button" data-ssz="${esc(sz)}" aria-pressed="${sz===curSize}">${esc(sz)}</button>`).join('');
+
+  document.querySelectorAll('[data-sview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sview===sView));
+
+  const favBtn=$('.fav-btn');
+  if(favBtn){
+    favBtn.dataset.fav=idx;
+    favBtn.setAttribute('aria-pressed',isFav);
+    favBtn.innerHTML=`${ICO.heart(isFav)} ${t.fav}`;
+  }
+  const hFav=$('[data-openfav]');
+  if(hFav)hFav.innerHTML=`${ICO.heart(favs.size>0)} ${t.fav} (${favs.size})`;
+}
+
+/* ---------- RENDER ---------- */
+function render(){
+  const t=T[L];
+  document.documentElement.lang=L;
+  document.body.classList.toggle('dk',dk);
+
+  if(!C){
+    document.body.className=dk?'dk':'';
+    document.body.style.removeProperty('--bg');
+    document.body.style.removeProperty('--ac');
+    document.title='Demo — Baku Businesses';
+    const entries=Object.entries(all).filter(([,v])=>dirFilter==='all'||v[1]===dirFilter);
+    $('#app').innerHTML=`
+      <header>
+        <div class="brand"><b>Baku Demo Studio</b></div>
+        <div class="tools">
+          ${Object.keys(T).map(l=>`<button data-l="${l}" aria-pressed="${l===L}">${l.toUpperCase()}</button>`).join('')}
+          <button class="icon-btn" data-theme aria-label="Theme">${dk?ICO.sun:ICO.moon}</button>
+        </div>
+      </header>
+      <div class="wrap">
+        <h1 style="margin:8px 0 4px;font-size:clamp(26px,4vw,42px)">${t.demoList} (${Object.keys(all).length})</h1>
+        <p class="muted">${t.concept}</p>
+        ${fetchFailed?`<div class="warn-box">${esc(t.corsHint)}</div>`:''}
+        <div class="dir-filters">
+          <button type="button" data-df="all" aria-pressed="${dirFilter==='all'}">${t.all}</button>
+          ${Object.entries(t.niches).map(([k,lbl])=>`<button type="button" data-df="${k}" aria-pressed="${dirFilter===k}">${lbl}</button>`).join('')}
+        </div>
+        <div class="dir-grid">
+          ${entries.map(([k,v])=>`<a class="dir-card" href="#/${esc(k)}"><span class="tag-ac" style="width:fit-content">${t.niches[v[1]]}</span><strong>${esc(v[0])}</strong><small class="muted">#/${esc(k)}</small></a>`).join('')}
+        </div>
+      </div>
+      <footer><small>${t.concept}</small><small>${t.promo}</small></footer>`;
+    return;
+  }
+
+  const [name,n,phone]=C;
+  const info=I[name];
+  const w=W[L];
+  const bs=document.body.style;
+  document.body.className=`niche-${n}`+(dk?' dk':'');
+  document.title=`${name} — Demo`;
+
+  if(n==='d')bs.setProperty('--ac','#2455E6');
+  else if(n==='r')bs.setProperty('--ac','#FF7900');
+  else if(n==='c'){
+    const sw=SWEETS[idx];
+    bs.setProperty('--ac',sw.ac);
+    bs.setProperty('--bg',dk?sw.bgDk:sw.bg);
+  }else bs.setProperty('--ac','#1a1aff');
+  if(n!=='c')bs.removeProperty('--bg');
+
+  let openHtml='',infoHtml='';
+  if(info){
+    const [ad,op,cl,ms,sp]=info;
+    const hasHours=op!==null&&cl!==null;
+    let hoursLine='';
+    if(hasHours){
+      const now=new Date(Date.now()+144e5),day=now.getUTCDay(),h=now.getUTCHours()+now.getUTCMinutes()/60;
+      const on=(dd,x)=>!(ms&&dd===0)&&x>=(name==='SCOOP Baku'&&dd===0?11:op)&&x<cl;
+      const isOpen=on(day,h)||on((day+6)%7,h+24);
+      const fmt=x=>String(Math.floor(x%24)).padStart(2,'0')+':'+(x%1?'30':'00');
+      openHtml=`<span class="status-pill ${isOpen?'on':''}"><span class="status-dot"></span>${w[isOpen?0:1]}</span>`;
+      hoursLine=` &nbsp;•&nbsp; ${w[3]}: ${fmt(op)}–${cl-op===24?'24:00':fmt(cl)}${ms?' (B.e.–Ş. / Пн–Сб / Mon–Sat)':''}`;
+    }
+    infoHtml=`
+      <section class="info-band">
+        <div class="info-inner">
+          <div>
+            ${openHtml}
+            <p><strong>${esc(sp)}</strong></p>
+            <p class="muted">${w[2]}: ${esc(ad)}${hoursLine}</p>
+            <small class="muted">${w[7]}</small>
+          </div>
+          <div class="info-actions">
+            <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+' Baku')}">${ICO.map} ${w[4]}</a>
+            ${phone?`<a href="tel:+${esc(phone)}">${ICO.phone} ${w[5]}</a>`:''}
+            <button class="icon-btn" id="sh">${ICO.share} ${w[6]}</button>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  const cartQty=cart.reduce((s,c)=>s+c.q,0);
+  const headerHtml=`
+    <header>
+      <div class="brand">
+        <b>${esc(name)}</b>
+        <span class="niche-pill">${t.niches[n]}</span>
+      </div>
+      <div class="tools">
+        ${Object.keys(T).map(l=>`<button data-l="${l}" aria-pressed="${l===L}">${l.toUpperCase()}</button>`).join('')}
+        ${n==='s'?`<button class="icon-btn" data-openfav>${ICO.heart(favs.size>0)} ${t.fav} (${favs.size})</button>`:''}
+        ${n==='d'?'':`<button class="icon-btn p" data-cart>${ICO.bag} ${t.cart} (${cartQty})</button>`}
+        <button class="icon-btn" data-theme aria-label="Theme">${dk?ICO.sun:ICO.moon}</button>
+      </div>
+    </header>`;
+
+  let mainHtml='';
+
+  if(n==='d'){
+    const du=DENT.ui[L];
+    const specs=(info?info[4]:'İmplant, Konsultasiya').split(',').map(s=>s.trim()).filter(Boolean);
+    const prt=DENT.parts[dentPart];
+    const mObj=DENT.modes.find(m=>m[0]===dentMode)||DENT.modes[0];
+    mainHtml=`
+      <main class="wrap">
+        <section class="d-hero">
+          <div class="card d-left">
+            <div>
+              <div class="d-badges">
+                <span class="tag-ac">DENTAX 3D</span>
+                ${openHtml}
+              </div>
+              <h1>${esc(name)}</h1>
+              <p class="d-lead">${du.lead}</p>
+            </div>
+            <div class="spec-row">${specs.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+            <div id="d-insp" class="d-inspector">
+              <small>${tx(mObj[1])}</small>
+              <strong>${tx(prt[0])}</strong>
+              <p>${tx(prt[1])}</p>
+            </div>
+            <div class="cta-row">
+              <a class="btn-a p" href="#d-book">${t.book}</a>
+              ${phone?`<a class="btn-a" href="tel:+${esc(phone)}">${ICO.phone} ${w[5]}</a>`:''}
+            </div>
+          </div>
+
+          <div class="d-stage ${dentMode==='xray'?'xray':''}">
+            <div class="d-top-bar">
+              <div class="d-pills">
+                ${DENT.modes.map(([k,lbl])=>`<button data-dmode="${k}" aria-pressed="${k===dentMode}">${tx(lbl)}</button>`).join('')}
+              </div>
+            </div>
+            <div id="d-3d" class="d-canvas-box">
+              <div class="d-zoom">
+                <button type="button" data-zoom="-1.2" aria-label="Zoom in">+</button>
+                <button type="button" data-zoom="1.2" aria-label="Zoom out">−</button>
+                <button type="button" data-zreset aria-label="Reset view">↺</button>
+              </div>
+              <div class="d-edu-note">${du.edu}</div>
+            </div>
+            <div class="d-bot-bar">
+              <div class="d-pills">
+                ${Object.entries(DENT.parts).map(([k,v])=>`<button data-dpart="${k}" aria-pressed="${k===dentPart}">${tx(v[0])}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="d-lower">
+          <div class="card d-box">
+            <div class="sec-head">
+              <h2>${du.tlTitle}</h2>
+              <button type="button" id="tl-play" class="p">${tlTimer?du.pause:du.play}</button>
+            </div>
+            <div class="tl-grid">
+              ${DENT.timeline.map(([title,desc,dur],k)=>`
+                <button type="button" class="tl-step" data-tl="${k}" aria-pressed="${tlActive&&k===tlStep}">
+                  <span class="tl-num">0${k+1}</span>
+                  <strong>${tx(title)}</strong>
+                  <p>${tx(desc)}</p>
+                  <span class="tl-dur">${tx(dur)}</span>
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <form id="d-book" class="card d-box form-grid">
+            <div class="sec-head" style="margin-bottom:4px">
+              <h2>${du.bookTitle}</h2>
+            </div>
+            <div>
+              <label class="field-lbl" for="db-srv">${du.srv}</label>
+              <select id="db-srv">${specs.map(s=>`<option>${esc(s)}</option>`).join('')}</select>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="field-lbl" for="db-date">${du.date}</label>
+                <input id="db-date" type="date" min="${new Date().toISOString().slice(0,10)}">
+              </div>
+              <div>
+                <label class="field-lbl" for="db-slot">${du.slot}</label>
+                <select id="db-slot">${du.slots.map(s=>`<option>${esc(s)}</option>`).join('')}</select>
+              </div>
+            </div>
+            <div>
+              <label class="field-lbl" for="db-name">${t.name}</label>
+              <input id="db-name" required placeholder="${esc(t.name)}">
+            </div>
+            <div>
+              <label class="field-lbl" for="db-note">${t.note}</label>
+              <textarea id="db-note" placeholder="${esc(t.note)}"></textarea>
+            </div>
+            <button type="submit" class="p">${phone?t.wa:t.copy}</button>
+            <small class="muted">${du.hint}</small>
+          </form>
+        </section>
+      </main>`;
+  }else if(n==='r'){
+    const it=REST[idx];
+    const pVal=Math.round(it.price*portion);
+    const pLabels={az:['Standart 1x','Böyük 1.5x','Allergenlər (nümunə):'],ru:['Стандарт 1x','Большая 1.5x','Аллергены (примерно):'],en:['Regular 1x','Large 1.5x','Allergens (sample):']}[L];
+    mainHtml=`
+      <main class="wrap">
+        <section class="r-hero">
+          <div class="r-copy">
+            <span class="r-course">${tx(it.course)}</span>
+            <h1>${tx(it.name)}</h1>
+            <p class="r-desc">${tx(it.desc)}</p>
+            <div class="r-price-row">
+              <span class="r-price">~${pVal} ₼</span>
+              <span class="r-note">${t.sample}</span>
+            </div>
+            <div>
+              <small class="muted" style="display:block;margin-bottom:6px">${pLabels[2]}</small>
+              <div class="r-allergens">${it.alg.map(a=>`<span>${tx(a)}</span>`).join('')}</div>
+            </div>
+            <div class="r-controls">
+              <div class="seg" role="group" aria-label="Portion">
+                <button type="button" data-portion="1" aria-pressed="${portion===1}">${pLabels[0]}</button>
+                <button type="button" data-portion="1.5" aria-pressed="${portion===1.5}">${pLabels[1]}</button>
+              </div>
+              <button type="button" class="p" data-add>${t.addCart} — ${pVal} ₼</button>
+            </div>
+          </div>
+
+          <div class="r-stage-wrap">
+            <div class="r-stage" id="swipe-area">
+              <button type="button" class="r-nav-arrow prev" data-step="-1" aria-label="Prev">${ICO.left}</button>
+              <div class="r-plate" id="tilt-target">${plateSVG(idx)}</div>
+              <button type="button" class="r-nav-arrow next" data-step="1" aria-label="Next">${ICO.right}</button>
+            </div>
+            <nav class="r-thumbs" aria-label="Dishes">
+              ${REST.map((d,k)=>`
+                <button type="button" class="r-thumb" data-go="${k}" aria-pressed="${k===idx}">
+                  ${plateSVG(k)}<span>${tx(d.name)}</span>
+                </button>`).join('')}
+            </nav>
+          </div>
+        </section>
+      </main>`;
+  }else if(n==='c'){
+    const it=SWEETS[idx];
+    const kicker={az:'CRÈME PATİSSERİE',ru:'CRÈME КОНДИТЕРСКАЯ',en:'CRÈME PATISSERIE'}[L];
+    mainHtml=`
+      <main class="wrap">
+        <section class="c-hero">
+          <div class="c-copy">
+            <span class="c-kicker">${kicker}</span>
+            <h1>${tx(it.name)}</h1>
+            <p class="c-desc">${tx(it.desc)}</p>
+            <div class="c-meta">
+              <span class="c-price">~${it.price} ₼</span>
+              <span class="muted" style="font-size:12.5px">${t.sample}</span>
+            </div>
+            <div class="c-meta">
+              <div class="qty-box">
+                <button type="button" data-sq="-1" aria-label="Decrease">−</button>
+                <span>${sweetQty}</span>
+                <button type="button" data-sq="1" aria-label="Increase">+</button>
+              </div>
+              <button type="button" class="p" data-add>${t.addCart} — ${it.price*sweetQty} ₼</button>
+            </div>
+            <nav class="c-nav">
+              ${SWEETS.map((s,k)=>`
+                <button type="button" class="c-pill" data-go="${k}" aria-pressed="${k===idx}">
+                  <span class="swatch" style="background:${s.bg}"></span>${tx(s.name)}
+                </button>`).join('')}
+            </nav>
+          </div>
+
+          <div class="c-stage" id="swipe-area">
+            <div class="c-glow"></div>
+            ${floatersSVG(idx)}
+            <div class="c-center" id="tilt-target">${dessertSVG(idx)}</div>
+          </div>
+        </section>
+      </main>`;
+  }else if(n==='s'){
+    const it=APPAREL[idx];
+    const curSize=it.sizes.includes(sSize)?sSize:it.sizes[0];
+    const isFav=favs.has(idx);
+    const lbl={az:{sz:'Ölçü',col:'Rəng',view:'Baxış'},ru:{sz:'Размер',col:'Цвет',view:'Ракурс'},en:{sz:'Size',col:'Color',view:'View'}}[L];
+
+    mainHtml=`
+      <main class="wrap s-layout">
+        <div class="s-stage-wrap" id="swipe-area">
+          <button type="button" class="r-nav-arrow prev" style="left:12px" data-step="-1" aria-label="Prev">${ICO.left}</button>
+          <div class="s-ring" id="s-ring">
+            ${APPAREL.map((a,k)=>`
+              <div class="s-card ${k===idx?'active':''}" data-go="${k}">
+                ${apparelSVG(k,k===idx?sView:'front',a.colors[sColorIdx[k]]||a.colors[0])}
+                <div class="s-card-meta">
+                  <span>${tx(a.name)}</span>
+                  <span>~${a.price} ₼</span>
+                </div>
+              </div>`).join('')}
+          </div>
+          <button type="button" class="r-nav-arrow next" style="right:12px" data-step="1" aria-label="Next">${ICO.right}</button>
+        </div>
+
+        <section class="s-panel">
+          <div>
+            <small class="muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.08em">${t.niches.s}</small>
+            <h1 id="s-title">${tx(it.name)}</h1>
+            <div class="r-price-row" style="margin-bottom:12px">
+              <span class="r-price" id="s-price">~${it.price} ₼</span>
+              <span class="r-note">${t.sample}</span>
+            </div>
+            <small class="muted" style="display:block;margin-bottom:6px">${lbl.view}</small>
+            <div class="s-views">
+              ${VIEW_LABELS.map(([vk,vl])=>`<button type="button" data-sview="${vk}" aria-pressed="${vk===sView}">${tx(vl)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <small class="muted" style="display:block">${lbl.col}</small>
+            <div class="s-swatches">
+              ${it.colors.map((cHex,ci)=>`<button type="button" class="sw-btn" data-scol="${ci}" aria-pressed="${ci===sColorIdx[idx]}" style="background:${cHex}" aria-label="Color ${ci+1}"></button>`).join('')}
+            </div>
+            <small class="muted" style="display:block;margin-bottom:6px">${lbl.sz}</small>
+            <div class="s-sizes">
+              ${it.sizes.map(sz=>`<button type="button" data-ssz="${esc(sz)}" aria-pressed="${sz===curSize}">${esc(sz)}</button>`).join('')}
+            </div>
+            <div class="cta-row">
+              <button type="button" class="p" data-add>${t.addCart} — ${it.price} ₼</button>
+              <button type="button" class="icon-btn fav-btn" data-fav="${idx}" aria-pressed="${isFav}">${ICO.heart(isFav)} ${t.fav}</button>
+            </div>
+          </div>
+        </section>
+      </main>`;
+  }
+
+  $('#app').innerHTML=`${headerHtml}${mainHtml}${infoHtml}<footer><small>${t.concept}</small><small>${t.promo}</small></footer>`;
+
+  if(n==='d'){
+    const box=$('#d-3d');
+    if(box)box.prepend(ensureDentalScene());
+  }
+  if(n==='s')positionRing();
+  bindInteractive(n);
+}
+
+/* ---------- 3D RING CAROUSEL POSITIONING (NO AUTO-ROTATE) ---------- */
+function positionRing(){
+  const cards=document.querySelectorAll('.s-card');
+  const radius=innerWidth<600?215:305;
+  cards.forEach((c,k)=>{
+    const angle=(k-idx)*45;
+    const rad=angle*Math.PI/180;
+    const z=Math.cos(rad);
+    c.style.transform=`rotateY(${angle}deg) translateZ(${radius}px)`;
+    c.style.opacity=z<-0.25?0.18:z<0.35?0.58:1;
+    c.style.zIndex=Math.round((z+1)*10);
+    c.classList.toggle('active',k===idx);
+  });
+}
+
+/* ---------- SWIPE, TILT & SHARE BINDINGS ---------- */
+function bindInteractive(){
+  const sh=$('#sh');
+  if(sh){
+    sh.onclick=()=>{
+      if(navigator.share)navigator.share({title:C[0],url:location.href}).catch(()=>{});
+      else if(navigator.clipboard){navigator.clipboard.writeText(location.href);toast(T[L].copied);}
+    };
+  }
+  const db=$('#d-book');
+  if(db){
+    db.onsubmit=e=>{
+      e.preventDefault();
+      const lines=[
+        C[0],
+        `${DENT.ui[L].srv}: ${$('#db-srv').value}`,
+        $('#db-date').value?`${DENT.ui[L].date}: ${$('#db-date').value}`:'',
+        `${DENT.ui[L].slot}: ${$('#db-slot').value}`,
+        `${T[L].name}: ${$('#db-name').value}`,
+        $('#db-note').value?`${T[L].note}: ${$('#db-note').value}`:''
+      ].filter(Boolean).join('\n');
+      dispatchWhatsApp(lines);
+    };
+  }
+  const sw=$('#swipe-area');
+  if(sw){
+    let sx=null;
+    sw.onpointerdown=e=>{if(!e.target.closest('button'))sx=e.clientX};
+    sw.onpointerup=e=>{
+      if(sx===null)return;
+      const dx=e.clientX-sx;sx=null;
+      if(Math.abs(dx)>36)stepSlide(dx<0?1:-1);
+    };
+    const tilt=$('#tilt-target');
+    if(tilt){
+      sw.onpointermove=e=>{
+        const r=sw.getBoundingClientRect();
+        const rx=((e.clientX-r.left)/r.width-.5)*14;
+        const ry=(.5-(e.clientY-r.top)/r.height)*14;
+        tilt.style.transform=`rotateY(${rx}deg) rotateX(${ry}deg)`;
+      };
+      sw.onpointerleave=()=>tilt.style.transform='';
+    }
+  }
+}
+
+function stepSlide(delta){
+  const n=C[1];
+  const len=n==='r'?REST.length:n==='c'?SWEETS.length:APPAREL.length;
+  idx=(idx+delta+len)%len;
+  sweetQty=1;
+  if(n==='s'){
+    sSize=APPAREL[idx].sizes[0];
+    updateFashionInPlace();
+  }else render();
+}
+
+function dispatchWhatsApp(text){
+  if(C[2]){
+    open(`https://wa.me/${C[2]}?text=${encodeURIComponent(text)}`,'_blank','noopener');
+  }else if(navigator.clipboard){
+    navigator.clipboard.writeText(text);
+    toast(T[L].noPhone+' '+T[L].copied);
+  }else{
+    alert(text);
+  }
+}
+
+/* ---------- CART & FAVORITES MODAL ---------- */
+function openCartModal(){
+  const t=T[L];
+  const dlg=$('#d');
+  const sum=cart.reduce((s,c)=>s+c.price*c.q,0);
+  dlg.innerHTML=`
+    <div class="dlg-head">
+      <h3>${t.cart} (${cart.reduce((s,c)=>s+c.q,0)})</h3>
+      <button type="button" data-close aria-label="Close">×</button>
+    </div>
+    ${cart.length?cart.map((c,k)=>`
+      <div class="cart-row">
+        <div class="cart-row-info">
+          <strong>${esc(c.label)}</strong>
+          <small>~${c.price} ₼ × ${c.q} = ~${c.price*c.q} ₼</small>
+        </div>
+        <div class="qty-box">
+          <button type="button" data-cq="${k}" data-d="-1">−</button>
+          <span>${c.q}</span>
+          <button type="button" data-cq="${k}" data-d="1">+</button>
+        </div>
+      </div>`).join(''):`<p class="muted">${t.empty}</p>`}
+    <div class="dlg-form">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>${t.total}:</strong>
+        <strong style="font-size:20px">~${sum} ₼</strong>
+      </div>
+      <div class="seg" style="width:100%">
+        <button type="button" style="flex:1" data-way="deliv" aria-pressed="${openCartModal.way!=='pick'}">${t.deliv}</button>
+        <button type="button" style="flex:1" data-way="pick" aria-pressed="${openCartModal.way==='pick'}">${t.pick}</button>
+      </div>
+      ${openCartModal.way==='pick'?'':`<input id="c-addr" placeholder="${esc(t.addr)}">`}
+      <input id="c-name" placeholder="${esc(t.name)}">
+      <input id="c-note" placeholder="${esc(t.note)}">
+      <button type="button" class="p" data-sendcart ${cart.length?'':'disabled'}>${C[2]?t.wa:t.copy}</button>
+    </div>`;
+  if(!dlg.open)dlg.showModal();
+}
+openCartModal.way='deliv';
+
+function openFavModal(){
+  const t=T[L];
+  const dlg=$('#d');
+  const list=[...favs];
+  dlg.innerHTML=`
+    <div class="dlg-head">
+      <h3>${t.fav} (${list.length})</h3>
+      <button type="button" data-close aria-label="Close">×</button>
+    </div>
+    ${list.length?list.map(k=>{
+      const a=APPAREL[k];
+      return `<div class="cart-row">
+        <div class="cart-row-info"><strong>${esc(tx(a.name))}</strong><small>~${a.price} ₼</small></div>
+        <button type="button" data-jumpfav="${k}">→</button>
+        <button type="button" data-fav="${k}">×</button>
+      </div>`;
+    }).join(''):`<p class="muted">${t.favEmpty}</p>`}`;
+  if(!dlg.open)dlg.showModal();
+}
+
+/* ---------- GLOBAL EVENTS ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-go]');
+  if(!b)return;
+  const ds=b.dataset;
+
+  if(ds.l){L=ds.l;render();return}
+  if('theme'in ds){dk=!dk;try{localStorage.dk=dk?'1':'0'}catch(err){}render();return}
+  if('close'in ds){$('#d').close();return}
+  if(ds.df){dirFilter=ds.df;render();return}
+
+  if(!C)return;
+  const n=C[1];
+
+  if(ds.dmode){dentMode=ds.dmode;tlActive=false;toggleTimeline(true);updateDentalUI();return}
+  if(ds.dpart){dentPart=ds.dpart;updateDentalUI();return}
+  if(ds.zoom&&threeApi){threeApi.zoom(+ds.zoom);return}
+  if('zreset'in ds&&threeApi){threeApi.reset();return}
+  if(b.id==='tl-play'){toggleTimeline();return}
+  if(ds.tl!==undefined){
+    tlStep=+ds.tl;tlActive=true;dentMode='assembled';
+    if(tlTimer){clearInterval(tlTimer);tlTimer=null;}
+    updateDentalUI();return;
+  }
+
+  if(ds.step){stepSlide(+ds.step);return}
+  if(ds.go!==undefined){
+    const target=+ds.go;
+    if(target!==idx){
+      idx=target;sweetQty=1;
+      if(n==='s'){sSize=APPAREL[idx].sizes[0];updateFashionInPlace();}
+      else render();
+    }
+    return;
+  }
+
+  if(ds.portion){portion=+ds.portion;render();return}
+  if(ds.sq){sweetQty=Math.max(1,sweetQty+ +ds.sq);render();return}
+  if(ds.sview){sView=ds.sview;updateFashionInPlace();return}
+  if(ds.scol!==undefined){sColorIdx[idx]=+ds.scol;updateFashionInPlace();return}
+  if(ds.ssz){sSize=ds.ssz;updateFashionInPlace();return}
+  if(ds.fav!==undefined){
+    const k=+ds.fav;
+    if(favs.has(k))favs.delete(k);else favs.add(k);
+    if($('#d').open)openFavModal();
+    if(n==='s')updateFashionInPlace();else render();
+    return;
+  }
+  if('openfav'in ds){openFavModal();return}
+  if(ds.jumpfav!==undefined){idx=+ds.jumpfav;$('#d').close();updateFashionInPlace();return}
+
+  if('add'in ds){
+    let label='',price=0,q=1;
+    if(n==='r'){
+      const it=REST[idx];
+      label=`${tx(it.name)} (${portion}x)`;price=Math.round(it.price*portion);
+    }else if(n==='c'){
+      const it=SWEETS[idx];
+      label=tx(it.name);price=it.price;q=sweetQty;
+    }else if(n==='s'){
+      const it=APPAREL[idx];
+      const sz=it.sizes.includes(sSize)?sSize:it.sizes[0];
+      label=`${tx(it.name)} · ${sz} · ${it.colors[sColorIdx[idx]]}`;price=it.price;
+    }
+    const existing=cart.find(c=>c.label===label&&c.price===price);
+    if(existing)existing.q+=q;else cart.push({label,price,q});
+    toast(T[L].added);
+    const cartBtn=$('[data-cart]');
+    if(cartBtn)cartBtn.innerHTML=`${ICO.bag} ${T[L].cart} (${cart.reduce((s,c)=>s+c.q,0)})`;
+    return;
+  }
+
+  if('cart'in ds){openCartModal();return}
+  if(ds.cq!==undefined){
+    const k=+ds.cq,d=+ds.d;
+    cart[k].q+=d;
+    if(cart[k].q<=0)cart.splice(k,1);
+    openCartModal();
+    const cartBtn=$('[data-cart]');
+    if(cartBtn)cartBtn.innerHTML=`${ICO.bag} ${T[L].cart} (${cart.reduce((s,c)=>s+c.q,0)})`;
+    return;
+  }
+  if(ds.way){openCartModal.way=ds.way;openCartModal();return}
+  if('sendcart'in ds){
+    const t=T[L],wayLbl=openCartModal.way==='pick'?t.pick:t.deliv;
+    const sum=cart.reduce((s,c)=>s+c.price*c.q,0);
+    const lines=[
+      C[0],
+      ...cart.map(c=>`• ${c.label} × ${c.q} = ~${c.price*c.q} ₼`),
+      `${t.total}: ~${sum} ₼`,
+      wayLbl,
+      $('#c-addr')?.value?`${t.addr}: ${$('#c-addr').value}`:'',
+      $('#c-name')?.value?`${t.name}: ${$('#c-name').value}`:'',
+      $('#c-note')?.value?`${t.note}: ${$('#c-note').value}`:''
+    ].filter(Boolean).join('\n');
+    dispatchWhatsApp(lines);
+  }
+});
+
+document.addEventListener('keydown',e=>{
+  if(!C||C[1]==='d'||$('#d').open)return;
+  if(e.key==='ArrowLeft')stepSlide(-1);
+  else if(e.key==='ArrowRight')stepSlide(1);
+});
+
+window.addEventListener('resize',()=>{if(C&&C[1]==='s')positionRing()});
+
+/* ---------- ROUTER & BOOT ---------- */
+function route(){
+  if(tlTimer){clearInterval(tlTimer);tlTimer=null;}
+  tlActive=false;
+  slug=location.hash.replace(/^#\/?/,'');
+  C=all[slug]||null;
+  idx=0;cart=[];favs=new Set();portion=1;sweetQty=1;dentMode='assembled';dentPart='crown';sView='front';
+  if(C&&C[1]==='s')sSize=APPAREL[0].sizes[0];
+  render();
+}
+fetch('clients.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{all=j;fetchFailed=false;route()}).catch(()=>{fetchFailed=true;render()});
+onhashchange=route;
+</script>
+</body>
+</html>
